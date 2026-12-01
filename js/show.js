@@ -154,7 +154,7 @@ let settings = { ...config.defaults }; // replaced by the saved host settings on
 
 function baseHeight() {
   const n = Math.max(1, sprites.length);
-  return H * Math.min(0.42, 0.8 / Math.sqrt(n + 0.8)); // smaller as more join, so they have room to spread out
+  return H * Math.min(0.3, 0.56 / Math.sqrt(n + 0.8)); // smaller as more join, so they have room to spread out
 }
 
 // ---------- spotlight banner lines (gender-neutral, so they fit any kid; {n} = the kid's name) ----------
@@ -371,9 +371,9 @@ function animateKids(dt, now) {
     const pop = easeOutBack(Math.min(1, (now - s.born) / 900));
 
     if (featured && featured.s === s) {
-      const fh = Math.min(H * 0.72, (W * 0.8) / s.aspect);
+      const fh = Math.min(H * 0.64, (W * 0.8) / s.aspect);
       const bigH = lerp(h, fh, fe);
-      x = lerp(x, W / 2, fe); y = lerp(y, H * 0.47, fe);
+      x = lerp(x, W / 2, fe); y = lerp(y, H * 0.52, fe);
       rot *= 1 - fe;
       w = bigH * s.aspect; h = bigH;
     } else if (featured) {
