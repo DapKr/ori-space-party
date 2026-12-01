@@ -51,15 +51,15 @@ function buildNebula() {
   const n = nebula.getContext('2d');
   n.scale(DPR, DPR);
   const g = n.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#04051a'); g.addColorStop(1, '#0c0b30');
+  g.addColorStop(0, '#000'); g.addColorStop(1, '#03021a');
   n.fillStyle = g; n.fillRect(0, 0, W, H);
   n.globalCompositeOperation = 'lighter';
   const clouds = [
-    [0.2, 0.3, 0.5, 'rgba(120, 60, 200, 0.22)'],
-    [0.8, 0.25, 0.45, 'rgba(40, 120, 220, 0.20)'],
-    [0.65, 0.8, 0.55, 'rgba(220, 60, 140, 0.16)'],
-    [0.15, 0.85, 0.4, 'rgba(30, 170, 190, 0.14)'],
-    [0.5, 0.5, 0.35, 'rgba(90, 80, 220, 0.10)'],
+    [0.2, 0.3, 0.5, 'rgba(120, 60, 200, 0.12)'],
+    [0.8, 0.25, 0.45, 'rgba(40, 120, 220, 0.11)'],
+    [0.65, 0.8, 0.55, 'rgba(220, 60, 140, 0.09)'],
+    [0.15, 0.85, 0.4, 'rgba(30, 170, 190, 0.08)'],
+    [0.5, 0.5, 0.35, 'rgba(90, 80, 220, 0.05)'],
   ];
   for (const [x, y, r, c] of clouds) {
     const rad = Math.max(1, r * Math.max(W, H));
@@ -78,7 +78,7 @@ function resize() {
   stars = Array.from({ length: count }, () => {
     const layer = Math.random() < 0.6 ? 0 : Math.random() < 0.75 ? 1 : 2;
     return { x: Math.random() * W, y: Math.random() * H, layer,
-      r: [0.6, 1.1, 1.8][layer] * rand(0.7, 1.3), tw: rand(0.5, 2.5), ph: rand(0, 6.28),
+      r: [0.9, 1.5, 2.3][layer] * rand(0.7, 1.3), tw: rand(0.5, 2.5), ph: rand(0, 6.28),
       hue: Math.random() < 0.15 ? rand(180, 230) : Math.random() < 0.1 ? rand(20, 50) : 0 };
   });
   buildNebula();
@@ -112,8 +112,8 @@ function drawSky(dt, now) {
   for (const s of stars) {
     s.x -= speeds[s.layer] * dt;
     if (s.x < -2) { s.x = W + 2; s.y = Math.random() * H; }
-    const a = 0.55 + 0.45 * Math.sin(t * s.tw + s.ph);
-    ctx.fillStyle = s.hue ? `hsla(${s.hue}, 90%, 80%, ${a})` : `rgba(255,255,255,${a})`;
+    const a = 0.8 + 0.2 * Math.sin(t * s.tw + s.ph);
+    ctx.fillStyle = s.hue ? `hsla(${s.hue}, 100%, 78%, ${a})` : `rgba(255,255,255,${a})`;
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
   }
 
